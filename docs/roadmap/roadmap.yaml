@@ -1,0 +1,322 @@
+metadata:
+  artifact: roadmap
+  status: approved
+  version: 2
+  updated_at: '2026-12-17T09:39:34Z'
+  upstream_hashes:
+    project_context: c9eea1679bf28fb44dbd1acb7530306f5493df9649b3681c51f5742794af38eb
+phases:
+- id: PHASE-1
+  title: Foundation, Time Engine & Client Persistence
+  milestone: React + Vite + TypeScript + Tailwind scaffold, drift-resistant clock
+    engine, and versioned localStorage ready
+  status: IN PROGRESS
+  specs:
+  - id: P1-S1
+    slug: project-scaffold-and-tooling
+    title: Project Scaffold, TypeScript, Tailwind CSS & Test Harness
+    objective: Initialize the React + Vite + TypeScript + Tailwind CSS application
+      with strict typing, modular architecture, Vitest + React Testing Library setup,
+      and atool verification commands.
+    scope: Vite project setup, Tailwind CSS config, strict tsconfig, folder layout,
+      Vitest + RTL harness, and .agentic/config.yaml command wiring.
+    deliverables:
+    - Working React + Vite + TypeScript + Tailwind CSS static SPA entrypoint
+    - Modular src directory layout (components, hooks, services, themes, types, utils)
+    - Vitest + React Testing Library baseline smoke test
+    - Configured test, typecheck, and build commands in .agentic/config.yaml
+    requirements:
+    - Project Context Section 5
+    - Project Context Section 7
+    depends_on: []
+    acceptance_criteria:
+    - Fresh install and dev server startup succeed cleanly
+    - TypeScript strict check (tsc --noEmit) passes with zero errors
+    - Production build (vite build) succeeds with zero errors or warnings
+    - Baseline Vitest test suite executes and passes
+    status: IMPLEMENTED
+    started_at: '2026-12-17T09:41:32Z'
+    completed_at: '2026-12-17T09:50:31Z'
+  - id: P1-S2
+    slug: time-sync-engine-and-preferences
+    title: Automatic Time Sync Engine & Versioned localStorage Preferences
+    objective: Implement drift-resistant local system time and timezone synchronization
+      plus versioned client-side persistence for user preferences.
+    scope: Local clock/timezone detection, hourly progress fraction calculation, top-of-hour
+      rollover events, locale 12h/24h default detection, and versioned localStorage
+      preference store with safe fallback parsing.
+    deliverables:
+    - Pure time calculation utilities (hourly progress 0..1, rollover detection, timezone
+      label formatting)
+    - useClock React hook synchronized to system time and responsive to timezone changes
+    - Versioned localStorage utility and usePreferences hook (clockFormat, showSeconds,
+      themeOverride, audioEnabled)
+    - Unit tests for time calculations, rollover edge cases, and corrupted/unavailable
+      storage fallback
+    requirements:
+    - Project Context Section 4.2
+    - Project Context Section 4.5
+    - Project Context Section 6
+    - ADR-002
+    depends_on:
+    - P1-S1
+    acceptance_criteria:
+    - Clock automatically detects system date, time, and local timezone with zero
+      manual configuration
+    - Hourly progress fraction accurately maps :00:00..:59:59 to 0..1 and emits a
+      rollover signal at :00
+    - Preferences persist across page reloads in localStorage and gracefully fall
+      back to defaults if storage is corrupt or unavailable
+    - Automated unit tests pass for time sync, rollover, and storage fallback
+    status: PLANNED
+- id: PHASE-2
+  title: Dynamic Themes, Full-Screen Clock & Animated Hourglass
+  milestone: Visually immersive full-screen clock with 7 smooth time-of-day themes
+    and wall-clock-synchronized Canvas 2D hourglass
+  status: PLANNED
+  specs:
+  - id: P2-S1
+    slug: dynamic-time-based-themes
+    title: 7-Period Dynamic Theme System & Atmospheric Backgrounds
+    objective: Implement all 7 time-of-day visual themes with smooth animated transitions,
+      lightweight atmospheric accents, prefers-reduced-motion support, and a subtle
+      Auto/Manual theme override.
+    scope: 7-period local-time schedule (Dawn 5-7, Morning 7-11, Noon 11-14, Afternoon
+      14-17, Sunset 17-20, Night 20-23, Midnight 23-5), CSS custom property tokens,
+      smooth background/lighting transitions, atmospheric canvas/CSS layer, and Auto/Manual
+      switcher.
+    deliverables:
+    - Theme configuration registry and deterministic local-hour theme resolver
+    - ThemeProvider / useTheme hook supporting automatic switching and manual preview
+      override
+    - AtmosphericBackground component with theme-matched lighting and subtle ambient
+      effects
+    - Unit tests covering all 7 time boundaries including midnight wrap-around (23:00-04:59)
+    requirements:
+    - Project Context Section 4.4
+    - Project Context Section 4.7
+    - Project Context Section 7
+    depends_on:
+    - P1-S2
+    acceptance_criteria:
+    - Each of the 7 time periods resolves accurately from local hour and applies distinct
+      colors, lighting, and atmosphere
+    - Switching themes transitions smoothly without jarring color jumps
+    - Users can manually preview/lock any theme and return to Auto mode with preference
+      persisted
+    - Ambient background animations soften or pause when prefers-reduced-motion is
+      enabled
+    status: PLANNED
+  - id: P2-S2
+    slug: fullscreen-digital-clock-interface
+    title: Full-Screen Digital Clock & Minimalist Layout Shell
+    objective: Build the responsive full-screen clock viewport featuring the large
+      digital clock, subtle date/timezone metadata, central hourglass stage, and unobtrusive
+      floating controls.
+    scope: Full-screen responsive layout, ClockDisplay with 12h/24h and seconds toggles,
+      date & detected timezone display, and minimal floating control bar (sidebar
+      trigger, PiP trigger, settings popover).
+    deliverables:
+    - ClockDisplay component with crisp typography and tabular numerals
+    - MainStage responsive full-screen shell centering the clock and hourglass slot
+    - Minimalist ControlBar for toggling sidebar, PiP, 12h/24h, seconds, theme mode,
+      and audio
+    - Component tests verifying clock formatting toggles and date/timezone rendering
+    requirements:
+    - Project Context Section 4.1
+    - Project Context Section 4.2
+    - Project Context Section 7
+    depends_on:
+    - P2-S1
+    acceptance_criteria:
+    - Application launches immediately into a clean, uncluttered full-screen clock
+      interface
+    - Digital clock updates continuously and toggles cleanly between 12h/24h and seconds
+      on/off
+    - Current date and detected timezone display subtly without crowding the primary
+      clock
+    - Layout adapts cleanly across desktop, tablet, and mobile viewports
+    status: PLANNED
+  - id: P2-S3
+    slug: canvas-animated-hourglass
+    title: HTML5 Canvas 2D Wall-Clock Animated Hourglass
+    objective: Create the centerpiece HTML5 Canvas 2D animated hourglass with realistic
+      falling sand particles, lower-chamber accumulation, strict wall-clock hourly
+      sync, and a smooth hourly flip animation.
+    scope: Reusable Canvas 2D hourglass renderer, particle physics for falling sand,
+      upper depletion and lower mound geometry, 180-degree flip animation at :00,
+      theme-adaptive glass/sand palette, and reduced-motion/visibility optimization.
+    deliverables:
+    - Reusable Canvas 2D hourglass rendering module (shared with PiP compositor)
+    - HourglassCanvas React component mounted at the center of MainStage
+    - Wall-clock progress synchronization and smooth hourly flip state machine
+    - Unit tests for wall-clock progress mapping, flip trigger/reset, and reduced-motion
+      mode
+    requirements:
+    - Project Context Section 4.3
+    - Project Context Section 4.7
+    - Project Context Section 7
+    - ADR-001
+    depends_on:
+    - P2-S2
+    acceptance_criteria:
+    - Hourglass renders centered on screen with continuous falling sand particles
+      and visible accumulation in the lower chamber
+    - On initial load, sand levels immediately reflect the exact elapsed fraction
+      of the current wall-clock hour
+    - At the top of every hour (:00), the hourglass performs a smooth flip animation
+      and resets for the new hourly cycle
+    - Animation pauses cleanly when hidden and resyncs accurately when returning to
+      the tab without excessive CPU/GPU usage
+    status: PLANNED
+- id: PHASE-3
+  title: Borderless Picture-in-Picture (PiP) Mode
+  milestone: YouTube-style borderless floating PiP clock and hourglass with graceful
+    in-page fallback
+  status: PLANNED
+  specs:
+  - id: P3-S1
+    slug: borderless-pip-mode
+    title: Borderless Canvas-to-Video PiP & In-Page Floating Fallback
+    objective: Deliver a YouTube-like borderless floating Picture-in-Picture window
+      displaying the live synchronized clock, animated hourglass, and active theme,
+      with an in-page draggable mini-clock fallback when native PiP is unavailable.
+    scope: Dedicated PiP canvas compositor combining active theme background, animated
+      hourglass, and live digital clock; captureStream() to hidden video element for
+      native Video PiP; enter/exit lifecycle sync; and draggable in-page FloatingMiniClock
+      fallback.
+    deliverables:
+    - pipCompositor module rendering borderless theme + hourglass + live clock frames
+    - usePictureInPicture hook managing native Video PiP lifecycle and error/unsupported
+      detection
+    - FloatingMiniClock draggable in-page fallback widget with non-intrusive status
+      notice
+    - Automated tests for PiP capability detection, state transitions, and fallback
+      activation
+    requirements:
+    - Project Context Section 4.6
+    - Project Context Section 6
+    - ADR-001
+    depends_on:
+    - P2-S3
+    acceptance_criteria:
+    - Activating PiP on supported browsers opens a borderless floating video PiP window
+      showing the live synchronized clock, animated hourglass, and active theme
+    - PiP clock and hourglass stay synchronized with the main app and continue animating
+      independently
+    - Closing PiP from either the floating window or the main UI cleanly stops the
+      compositor stream and restores idle state
+    - When native PiP is unsupported or blocked, the in-page draggable floating mini-clock
+      activates smoothly with a brief notice
+    status: PLANNED
+- id: PHASE-4
+  title: Built-in To-Do List & Collapsible Sidebar
+  milestone: Complete local-first to-do list accessible via a translucent theme-adapted
+    collapsible overlay sidebar
+  status: PLANNED
+  specs:
+  - id: P4-S1
+    slug: todo-store-and-core-crud
+    title: To-Do Data Model, Versioned Persistence & Core Task CRUD
+    objective: Implement the task domain model, versioned localStorage persistence,
+      and pure filtering, sorting, grouping, and overdue calculation logic.
+    scope: Task TypeScript types (3 priorities Low/Medium/High, 4 predefined categories
+      Work/Personal/Study/Other, optional description, date-only due date), CRUD state
+      hook, versioned localStorage persistence starting empty, search/filter/sort,
+      and Today/Upcoming/Completed/Overdue selectors.
+    deliverables:
+    - Task types and validation helpers
+    - useTasks hook backed by versioned localStorage persistence
+    - Pure selectors for Today, Upcoming, Completed, Overdue, search, category/priority
+      filters, sorting, and progress counters
+    - Unit tests covering full CRUD, persistence round-trip, overdue boundary logic,
+      and sorting
+    requirements:
+    - Project Context Section 4.5
+    - Project Context Section 6
+    - ADR-002
+    depends_on:
+    - P1-S2
+    acceptance_criteria:
+    - Tasks can be created, edited, completed/uncompleted, and deleted with changes
+      persisted in localStorage
+    - Initial app launch with empty storage starts with zero tasks and no errors
+    - Priority (Low/Medium/High), predefined categories (Work/Personal/Study/Other),
+      and date-only due dates validate and sort deterministically
+    - Overdue status accurately flags pending tasks whose due date is before today's
+      local date
+    status: PLANNED
+  - id: P4-S2
+    slug: collapsible-todo-sidebar-ui
+    title: Theme-Adapted Collapsible To-Do Sidebar & Productivity Views
+    objective: Build the translucent, theme-adapted collapsible overlay sidebar with
+      complete task management UI, productivity views, progress indicators, and mobile
+      responsiveness.
+    scope: Collapsed-by-default overlay sidebar with smooth open/close transitions,
+      Today/Upcoming/Completed/All tabs, search/filter/sort controls, task creation
+      & edit form, priority & overdue badges, progress tracker & counters, empty states,
+      and micro-interactions.
+    deliverables:
+    - TodoSidebar overlay shell adapting dynamically to all 7 themes
+    - TaskProgressHeader with counters and completion progress bar
+    - TaskFilters bar (view tabs, search input, category/priority filters, sort selector)
+    - TaskForm (create/edit) and TaskItem components with smooth completion/deletion
+      interactions
+    - EmptyState component for clean initial and filtered empty views
+    - React Testing Library tests for sidebar toggle, task CRUD UI, filtering, and
+      completion
+    requirements:
+    - Project Context Section 4.5
+    - Project Context Section 7
+    depends_on:
+    - P2-S2
+    - P4-S1
+    acceptance_criteria:
+    - Sidebar starts collapsed on initial load and opens/closes smoothly as a translucent
+      overlay without shifting the clock or hourglass
+    - Users can create, edit, complete/uncomplete, delete, search, filter, and sort
+      tasks directly in the sidebar
+    - Today, Upcoming, and Completed sections, overdue badges, priority indicators,
+      progress bar, and empty states render accurately
+    - Sidebar adapts visually to the active time-based theme and remains fully usable
+      on mobile viewports
+    status: PLANNED
+- id: PHASE-5
+  title: Audio Cues, Keyboard Shortcuts & Final QA
+  milestone: Polished, accessible, keyboard-friendly HourTask verified end-to-end
+    with clean build and tests
+  status: PLANNED
+  specs:
+  - id: P5-S1
+    slug: audio-shortcuts-and-qa-polish
+    title: Web Audio Cues, Keyboard Shortcuts, Accessibility & Final QA
+    objective: Add muted-by-default Web Audio chimes, global keyboard shortcuts, accessibility/reduced-motion
+      verification, and full production QA.
+    scope: Synthesized Web Audio API hourly flip chime and task completion cue (muted
+      by default), keyboard shortcuts (sidebar toggle, PiP toggle, quick-add focus),
+      ARIA/focus-management audit, and full regression verification.
+    deliverables:
+    - Web Audio synthesizer module (zero external audio files, muted by default, persisted
+      toggle)
+    - useKeyboardShortcuts hook safely ignoring shortcuts when typing in form inputs
+    - Accessibility & prefers-reduced-motion audit fixes across clock, hourglass,
+      sidebar, and PiP controls
+    - Passing full Vitest suite, tsc --noEmit, and clean production vite build
+    requirements:
+    - Project Context Section 4.7
+    - Project Context Section 5
+    - Project Context Section 7
+    - ADR-002
+    depends_on:
+    - P3-S1
+    - P4-S2
+    acceptance_criteria:
+    - Audio cues default to muted; when unmuted, hourly flip and task completion trigger
+      subtle synthesized Web Audio chimes without errors
+    - Keyboard shortcuts toggle the sidebar, toggle PiP, and focus quick-add task
+      creation while never hijacking typing inside inputs/textareas
+    - All interactive controls have accessible labels, keyboard focus states, and
+      respect prefers-reduced-motion
+    - Full test suite, TypeScript typecheck, and production build pass cleanly with
+      zero errors
+    status: PLANNED

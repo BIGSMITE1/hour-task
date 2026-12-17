@@ -1,0 +1,51 @@
+# Agentic Tooling (atool) project configuration
+# Edit safely — preserved across 'atool upgrade'. Run 'atool sync' after changing agents.
+
+project:
+  name: hour-task
+  description: ''
+agents:
+  enabled:
+  - antigravity
+workflow:
+  mode: individual
+  database:
+    enabled: false
+    paradigm: auto
+  design:
+    enabled: false
+    preferred_skill: ''
+    framework: auto
+  roadmap:
+    allow_parallel_specs: false
+  team:
+    boundary_enforcement: warn
+    allow_parallel_across_owners: true
+    max_active_per_developer: 1
+    require_integration_gate: true
+    auto_branch_per_feature: true
+  git:
+    enabled: false
+    strategy: gitflow
+    production_branch: main
+    development_branch: develop
+    branch_per_spec: false
+    branch_prefix: spec/
+    feature_branch_prefix: feature/
+    fix_branch_prefix: fix/
+    refactor_branch_prefix: refactor/
+    hotfix_branch_prefix: hotfix/
+    remote: origin
+    merge_mode: local
+    tag_prefix: v
+    changelog: true
+    version_files: []
+    deploy:
+      auto_deploy: false
+commands:
+  test: 'npm test'
+  lint: ''
+  typecheck: 'npm run typecheck'
+  build: 'npm run build'
+  deploy_dev: ''
+  deploy_prod: ''
