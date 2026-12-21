@@ -56,8 +56,7 @@ web_modules/
 
 # Optional stylelint cache
 .stylelintcache
-
-*.tmp
+*.tmp[p;l]
 
 # Microbundle cache
 .rpt2_cache/

@@ -3,22 +3,22 @@
 # Development Roadmap
 
 - **Roadmap Status:** `approved` (v2)
-- **Progress:** 1/9 specifications implemented (11%)
+- **Progress:** 2/9 specifications implemented (22%)
 
 | Status | Count |
 |---|---:|
-| IMPLEMENTED | 1 |
+| IMPLEMENTED | 2 |
 | IN PROGRESS | 0 |
-| PLANNED | 8 |
+| PLANNED | 7 |
 | BLOCKED | 0 |
 | SUPERSEDED | 0 |
 
 ## Overview
 
 ```text
-PHASE-1 — Foundation, Time Engine & Client Persistence  [STATUS: IN PROGRESS]
+PHASE-1 — Foundation, Time Engine & Client Persistence  [STATUS: IMPLEMENTED]
     [IMPLEMENTED] P1-S1 — Project Scaffold, TypeScript, Tailwind CSS & Test Harness
-    [PLANNED    ] P1-S2 — Automatic Time Sync Engine & Versioned localStorage Preferences
+    [IMPLEMENTED] P1-S2 — Automatic Time Sync Engine & Versioned localStorage Preferences
 
 PHASE-2 — Dynamic Themes, Full-Screen Clock & Animated Hourglass  [STATUS: PLANNED]
     [PLANNED    ] P2-S1 — 7-Period Dynamic Theme System & Atmospheric Backgrounds
@@ -39,7 +39,7 @@ PHASE-5 — Audio Cues, Keyboard Shortcuts & Final QA  [STATUS: PLANNED]
 
 ## Phase Details
 
-### PHASE-1 — Foundation, Time Engine & Client Persistence (`IN PROGRESS`)
+### PHASE-1 — Foundation, Time Engine & Client Persistence (`IMPLEMENTED`)
 **Milestone:** React + Vite + TypeScript + Tailwind scaffold, drift-resistant clock engine, and versioned localStorage ready
 
 #### `[IMPLEMENTED]` P1-S1: Project Scaffold, TypeScript, Tailwind CSS & Test Harness
@@ -52,14 +52,15 @@ PHASE-5 — Audio Cues, Keyboard Shortcuts & Final QA  [STATUS: PLANNED]
   - [x] Production build (vite build) succeeds with zero errors or warnings
   - [x] Baseline Vitest test suite executes and passes
 
-#### `[PLANNED]` P1-S2: Automatic Time Sync Engine & Versioned localStorage Preferences
+#### `[IMPLEMENTED]` P1-S2: Automatic Time Sync Engine & Versioned localStorage Preferences
 - **Objective:** Implement drift-resistant local system time and timezone synchronization plus versioned client-side persistence for user preferences.
 - **Depends on:** P1-S1
+- **Completed at:** `2026-12-21T05:44:21Z`
 - **Acceptance Criteria:**
-  - [ ] Clock automatically detects system date, time, and local timezone with zero manual configuration
-  - [ ] Hourly progress fraction accurately maps :00:00..:59:59 to 0..1 and emits a rollover signal at :00
-  - [ ] Preferences persist across page reloads in localStorage and gracefully fall back to defaults if storage is corrupt or unavailable
-  - [ ] Automated unit tests pass for time sync, rollover, and storage fallback
+  - [x] Clock automatically detects system date, time, and local timezone with zero manual configuration
+  - [x] Hourly progress fraction accurately maps :00:00..:59:59 to 0..1 and emits a rollover signal at :00
+  - [x] Preferences persist across page reloads in localStorage and gracefully fall back to defaults if storage is corrupt or unavailable
+  - [x] Automated unit tests pass for time sync, rollover, and storage fallback
 
 ### PHASE-2 — Dynamic Themes, Full-Screen Clock & Animated Hourglass (`PLANNED`)
 **Milestone:** Visually immersive full-screen clock with 7 smooth time-of-day themes and wall-clock-synchronized Canvas 2D hourglass
