@@ -10,4 +10,94 @@ body,
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--ht-text-primary, #f1f5f9);
+  background-color: var(--ht-bg-start, #05070f);
+  transition:
+    color 600ms ease-in-out,
+    background-color 600ms ease-in-out;
+}
+
+.ht-theme-surface {
+  transition:
+    color 600ms ease-in-out,
+    background-color 600ms ease-in-out,
+    border-color 600ms ease-in-out,
+    box-shadow 600ms ease-in-out;
+}
+
+@keyframes ht-glow-drift {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes ht-horizon-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ht-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.ht-animate-glow {
+  animation: ht-glow-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ht-animate-horizon {
+  animation: ht-horizon-breathe 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ht-animate-twinkle {
+  animation: ht-star-twinkle 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+[data-reduced-motion="true"] body,
+[data-reduced-motion="true"] .ht-theme-surface {
+  transition-duration: 0ms !important;
+}
+
+[data-reduced-motion="true"] .ht-animate-glow,
+[data-reduced-motion="true"] .ht-animate-horizon,
+[data-reduced-motion="true"] .ht-animate-twinkle {
+  animation: none !important;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .ht-theme-surface {
+    transition-duration: 0ms !important;
+  }
+
+  .ht-animate-glow,
+  .ht-animate-horizon,
+  .ht-animate-twinkle {
+    animation: none !important;
+    will-change: auto;
+  }
 }

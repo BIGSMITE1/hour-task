@@ -75,7 +75,7 @@ phases:
   title: Dynamic Themes, Full-Screen Clock & Animated Hourglass
   milestone: Visually immersive full-screen clock with 7 smooth time-of-day themes
     and wall-clock-synchronized Canvas 2D hourglass
-  status: PLANNED
+  status: IMPLEMENTED
   specs:
   - id: P2-S1
     slug: dynamic-time-based-themes
@@ -108,7 +108,9 @@ phases:
       persisted
     - Ambient background animations soften or pause when prefers-reduced-motion is
       enabled
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T05:49:59Z'
+    completed_at: '2026-12-21T06:00:49Z'
   - id: P2-S2
     slug: fullscreen-digital-clock-interface
     title: Full-Screen Digital Clock & Minimalist Layout Shell
@@ -138,7 +140,9 @@ phases:
     - Current date and detected timezone display subtly without crowding the primary
       clock
     - Layout adapts cleanly across desktop, tablet, and mobile viewports
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T06:01:41Z'
+    completed_at: '2026-12-21T06:10:58Z'
   - id: P2-S3
     slug: canvas-animated-hourglass
     title: HTML5 Canvas 2D Wall-Clock Animated Hourglass
@@ -170,12 +174,14 @@ phases:
       and resets for the new hourly cycle
     - Animation pauses cleanly when hidden and resyncs accurately when returning to
       the tab without excessive CPU/GPU usage
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T06:11:02Z'
+    completed_at: '2026-12-21T06:24:37Z'
 - id: PHASE-3
   title: Borderless Picture-in-Picture (PiP) Mode
   milestone: YouTube-style borderless floating PiP clock and hourglass with graceful
     in-page fallback
-  status: PLANNED
+  status: IMPLEMENTED
   specs:
   - id: P3-S1
     slug: borderless-pip-mode
@@ -210,12 +216,14 @@ phases:
       compositor stream and restores idle state
     - When native PiP is unsupported or blocked, the in-page draggable floating mini-clock
       activates smoothly with a brief notice
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T06:24:41Z'
+    completed_at: '2026-12-21T06:35:26Z'
 - id: PHASE-4
   title: Built-in To-Do List & Collapsible Sidebar
   milestone: Complete local-first to-do list accessible via a translucent theme-adapted
     collapsible overlay sidebar
-  status: PLANNED
+  status: IMPLEMENTED
   specs:
   - id: P4-S1
     slug: todo-store-and-core-crud
@@ -247,7 +255,9 @@ phases:
       and date-only due dates validate and sort deterministically
     - Overdue status accurately flags pending tasks whose due date is before today's
       local date
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T06:36:06Z'
+    completed_at: '2026-12-21T06:47:57Z'
   - id: P4-S2
     slug: collapsible-todo-sidebar-ui
     title: Theme-Adapted Collapsible To-Do Sidebar & Productivity Views
@@ -282,12 +292,14 @@ phases:
       progress bar, and empty states render accurately
     - Sidebar adapts visually to the active time-based theme and remains fully usable
       on mobile viewports
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T06:48:00Z'
+    completed_at: '2026-12-21T07:00:14Z'
 - id: PHASE-5
   title: Audio Cues, Keyboard Shortcuts & Final QA
   milestone: Polished, accessible, keyboard-friendly HourTask verified end-to-end
     with clean build and tests
-  status: PLANNED
+  status: IMPLEMENTED
   specs:
   - id: P5-S1
     slug: audio-shortcuts-and-qa-polish
@@ -321,4 +333,6 @@ phases:
       respect prefers-reduced-motion
     - Full test suite, TypeScript typecheck, and production build pass cleanly with
       zero errors
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-21T07:01:25Z'
+    completed_at: '2026-12-21T07:19:12Z'
